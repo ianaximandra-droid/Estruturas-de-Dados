@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Trabalho: Vetor e Matriz</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f2f5;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+
+    input[type="number"] {
+      width: 60px;
+      padding: 5px;
+      margin: 3px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+
+    button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border: 1px solid #999;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Trabalho: Vetor e Matriz</h1>
+
+    <!-- VETOR -->
+    <div class="section">
+      <h2>Vetor Interativo</h2>
+      <p>Digite 5 números:</p>
+      <div id="vetorInputs">
+        <input type="number" id="v0" />
+        <input type="number" id="v1" />
+        <input type="number" id="v2" />
+        <input type="number" id="v3" />
+        <input type="number" id="v4" />
+      </div>
+      <br>
+      <button onclick="processarVetor()">Mostrar Vetor e Soma</button>
+      <div class="result" id="vetorResultado"></div>
+    </div>
+
+    <!-- MATRIZ -->
+    <div class="section">
+      <h2>Matriz Interativa 2x3</h2>
+      <p>Digite os números da matriz:</p>
+      <div id="matrizInputs">
+        <!-- Linha 1 -->
+        <input type="number" id="m00" /> 
+        <input type="number" id="m01" /> 
+        <input type="number" id="m02" /> <br>
+        <!-- Linha 2 -->
+        <input type="number" id="m10" /> 
+        <input type="number" id="m11" /> 
+        <input type="number" id="m12" />
+      </div>
+      <br>
+      <button onclick="processarMatriz()">Mostrar Matriz</button>
+      <div class="result" id="matrizResultado"></div>
+    </div>
+
+  </div>
+
+  <script>
+    // -----------------------------
+    //           VETOR
+    // -----------------------------
+    function processarVetor() {
+      let vetor = [];
+      for (let i = 0; i < 5; i++) {
+        let valor = parseInt(document.getElementById(`v${i}`).value) || 0;
+        vetor.push(valor);
+      }
+
+      let soma = vetor.reduce((a, b) => a + b, 0);
+
+      document.getElementById("vetorResultado").innerHTML =
+        "Vetor: [" + vetor.join(", ") + "]<br>" +
+        "Soma dos elementos: " + soma;
+    }
+
+    // -----------------------------
+    //           MATRIZ
+    // -----------------------------
+    function processarMatriz() {
+      let matriz = [];
+      for (let i = 0; i < 2; i++) {
+        let linha = [];
+        for (let j = 0; j < 3; j++) {
+          let valor = parseInt(document.getElementById(`m${i}${j}`).value) || 0;
+          linha.push(valor);
+        }
+        matriz.push(linha);
+      }
+
+      // Criar tabela HTML
+      let tabela = "<table>";
+      for (let i = 0; i < matriz.length; i++) {
+        tabela += "<tr>";
+        for (let j = 0; j < matriz[i].length; j++) {
+          tabela += "<td>" + matriz[i][j] + "</td>";
+        }
+        tabela += "</tr>";
+      }
+      tabela += "</table>";
+
+      document.getElementById("matrizResultado").innerHTML = tabela;
+    }
+  </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Trabalho — Estruturas de Dados: Vetor e Matriz</title>
+    
+    <!-- Estilo moderno -->
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #e8f1ff, #ffffff);
+        }
+
+        header {
+            background: #003366;
+            color: white;
+            padding: 40px;
+            text-align: center;
+            animation: fadeIn 1.5s ease;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        section {
+            max-width: 900px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            animation: slideUp 1s ease;
+        }
+
+        h2 {
+            color: #003366;
+            border-left: 6px solid #003366;
+            padding-left: 10px;
+        }
+
+        .image-box {
+            text-align: center;
+            margin: 20px 0;
+            animation: fadeIn 2s ease;
+        }
+
+        img {
+            max-width: 70%;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        code {
+            background: #eeeeee;
+            padding: 5px 8px;
+            border-radius: 6px;
+            display: block;
+            margin: 10px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 16px;
+        }
+
+        td, th {
+            border: 1px solid #999;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #003366;
+            color: white;
+        }
+
+        .exercicio {
+            background: #f0f7ff;
+            border-left: 6px solid #003366;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        @keyframes slideUp {
+            from {transform: translateY(20px); opacity:0;}
+            to {transform: translateY(0); opacity:1;}
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Estruturas de Dados: Vetor e Matriz</h1>
+        <p>Trabalho Escolar • Apresentação</p>
+    </header>
+
+    <section>
+        <h2>O que é um Vetor?</h2>
+        <p>
+            Um <strong>vetor</strong> é uma estrutura de dados formada por uma lista linear de elementos do mesmo tipo.
+            Cada elemento é acessado por um número chamado <strong>índice</strong>.
+        </p>
+
+        <div class="image-box">
+            <img src="https://i.imgur.com/74PZl8x.png" alt="Ilustração de um vetor">
+        </div>
+
+        <h3>Exemplo de vetor (notas):</h3>
+        <code>[ 7.5, 8.0, 9.0, 6.5, 8.4 ]</code>
+
+        <h3>Vantagens do vetor:</h3>
+        <ul>
+            <li>Acesso rápido aos elementos</li>
+            <li>Fácil de percorrer com laços de repetição</li>
+            <li>Estrutura simples</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>O que é uma Matriz?</h2>
+        <p>
+            Uma <strong>matriz</strong> é uma estrutura bidimensional que funciona como uma tabela.
+            Possui <strong>linhas</strong> e <strong>colunas</strong>, sendo muito usada em tabelas, mapas, imagens e jogos.
+        </p>
+
+        <div class="image-box">
+            <img src="https://i.imgur.com/oUIeE0h.png" alt="Ilustração de uma matriz">
+        </div>
+
+        <h3>Exemplo de matriz 3x3:</h3>
+        <code>
+            [ [1, 2, 3],<br>
+              [4, 5, 6],<br>
+              [7, 8, 9] ]
+        </code>
+
+        <h3>Tabela representando a matriz:</h3>
+        <table>
+            <tr>
+                <th>Col 1</th><th>Col 2</th><th>Col 3</th>
+            </tr>
+            <tr>
+                <td>1</td><td>2</td><td>3</td>
+            </tr>
+            <tr>
+                <td>4</td><td>5</td><td>6</td>
+            </tr>
+            <tr>
+                <td>7</td><td>8</td><td>9</td>
+            </tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>Diferença entre Vetor e Matriz</h2>
+
+        <table>
+            <tr>
+                <th>Vetor</th>
+                <th>Matriz</th>
+            </tr>
+            <tr>
+                <td>Tem 1 dimensão</td>
+                <td>Tem 2 dimensões</td>
+            </tr>
+            <tr>
+                <td>Lista de valores</td>
+                <td>Tabela de valores</td>
+            </tr>
+            <tr>
+                <td>Acesso por índice</td>
+                <td>Acesso por linha e coluna</td>
+            </tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>Exemplos em JavaScript</h2>
+
+        <h3>Vetor:</h3>
+        <code>
+            let frutas = ["maçã", "banana", "uva"];<br>
+            console.log(frutas[1]); // banana
+        </code>
+
+        <h3>Matriz:</h3>
+        <code>
+            let matriz = [[1, 2], [3, 4]];<br>
+            console.log(matriz[0][1]); // 2
+        </code>
+    </section>
+
+    <section>
+        <h2>Exercícios</h2>
+<section>
+    <h2>Exercícios Resolvidos</h2>
+
+    <!-- EXERCÍCIO 1 -->
+    <div class="exercicio">
+        <p>1️⃣ Crie um vetor com 5 filmes que você gosta.</p>
+        <p><strong>Resposta:</strong></p>
+        <code>
+let filmesFavoritos = ["Vingadores", "Harry Potter", "Jurassic Park", "Avatar", "Matrix"];
+        </code>
+    </div>
+
+    <!-- EXERCÍCIO 2 -->
+    <div class="exercicio">
+        <p>2️⃣ Monte uma matriz 2x3 representando seus horários de aula.</p>
+        <p><strong>Resposta:</strong></p>
+        <code>
+let horariosAula = [
+  ["08:00 - Matemática", "09:00 - Português", "10:00 - Educação Física"],
+  ["13:00 - História", "14:00 - Inglês", "15:00 - Biologia"]
+];
+        </code>
+    </div>
+
+    <!-- EXERCÍCIO 3 -->
+    <div class="exercicio">
+        <p>3️⃣ Explique com suas palavras a diferença entre vetor e matriz.</p>
+        <p><strong>Resposta:</strong></p>
+        <p>
+Um vetor é uma lista de elementos organizada em uma única linha (uma dimensão), enquanto uma matriz é uma tabela organizada em linhas e colunas (duas dimensões), permitindo acessar elementos por linha e coluna.
+        </p>
+    </div>
+
+    <!-- EXERCÍCIO 4 -->
+    <div class="exercicio">
+        <p>4️⃣ Escreva um exemplo de vetor e um exemplo de matriz em JavaScript.</p>
+        <p><strong>Resposta:</strong></p>
+        <code>
+// Vetor
+let frutas = ["maçã", "banana", "uva"];
+
+// Matriz 2x2
+let matriz = [
+  [1, 2],
+  [3, 4]
+];
+        </code>
+    </div>
+</section>/p>
+        </div>
+    </section>
+
+</body>
+</html>
+
+
